@@ -13,7 +13,7 @@
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#1a0306">
-<link rel="preload" href="dance.mp4" as="video" type="video/mp4">
+<link rel="preload" href="a/hands.webp" as="image">
 <style>
 @font-face{font-family:GV;src:url(f/GreatVibes.woff2) format('woff2');font-display:swap}
 @font-face{font-family:PS;src:url(f/Parisienne.woff2) format('woff2');font-display:swap}
@@ -56,8 +56,17 @@ main{position:relative;max-width:560px;margin:0 auto;overflow:hidden;background:
 #cover.tapped #tapring{display:none}
 /* ---------- stage ---------- */
 #stage{position:relative;height:100svh;min-height:600px;overflow:hidden;background:#0b0105}
-#dance{position:absolute;left:50%;bottom:0;transform:translateX(-50%);height:min(90svh,calc(min(100vw,560px)*16/9));width:auto;aspect-ratio:9/16;object-fit:cover;background:#0b0105}
-#beam{position:absolute;inset:0;clip-path:polygon(4% 0,17% 0,74% 100%,34% 100%);background:linear-gradient(170deg,#ffe3e7cc,#ffb3c055 45%,#ff9aab22 80%,#ff9aab00);mix-blend-mode:screen;opacity:0;transition:opacity 2.4s;pointer-events:none;filter:blur(6px)}
+#photo{position:absolute;left:50%;bottom:0;transform:translateX(-50%);height:min(62svh,calc(min(100vw,560px)*1.333));aspect-ratio:1086/1448;overflow:hidden;
+  -webkit-mask:radial-gradient(ellipse 75% 70% at 50% 52%,#000 62%,#0000 100%);mask:radial-gradient(ellipse 75% 70% at 50% 52%,#000 62%,#0000 100%)}
+.kb{position:absolute;inset:0;transform-origin:50% 45%;animation:kb 24s ease-in-out infinite alternate;opacity:0;transition:opacity 2.2s}
+.on .kb{opacity:1}
+@keyframes kb{from{transform:scale(1.02)}to{transform:scale(1.09) translate(-1%,-1.5%)}}
+.kb img{display:block;width:100%;height:100%;object-fit:cover}
+.glint{position:absolute;width:30px;height:30px;margin:-15px 0 0 -15px;pointer-events:none;mix-blend-mode:screen;opacity:0;
+  background:radial-gradient(circle,#fff 0,#fffbe9cc 9%,#fff0 34%),linear-gradient(#fff0 46%,#fff7e0dd 50%,#fff0 54%),linear-gradient(90deg,#fff0 46%,#fff7e0dd 50%,#fff0 54%);animation:tw 3.6s ease-in-out infinite}
+.glint.g1{left:51.5%;top:31.2%}.glint.g2{left:43%;top:57.4%;animation-delay:1.7s}
+@keyframes tw{0%,62%,100%{opacity:0;transform:scale(.3) rotate(0)}74%{opacity:1;transform:scale(1) rotate(25deg)}86%{opacity:0;transform:scale(.5) rotate(45deg)}}
+#beam{position:absolute;inset:0;clip-path:polygon(4% 0,17% 0,74% 100%,34% 100%);-webkit-mask:linear-gradient(#000 25%,#0008 48%,#0000 78%);mask:linear-gradient(#000 25%,#0008 48%,#0000 78%);background:linear-gradient(170deg,#ffe3e7cc,#ffb3c055 45%,#ff9aab22 80%,#ff9aab00);mix-blend-mode:screen;opacity:0;transition:opacity 2.4s;pointer-events:none;filter:blur(6px)}
 #beam::after{content:"";position:absolute;inset:0;clip-path:polygon(16.2% 0,17% 0,74% 100%,72.6% 100%);background:linear-gradient(#fff6f7,#ffd0d8aa 60%,#ffd0d800);filter:blur(1px)}
 .on #beam{opacity:.5;animation:flick 7s infinite}
 @keyframes flick{0%,100%{opacity:.5}45%{opacity:.42}50%{opacity:.56}70%{opacity:.46}}
@@ -81,6 +90,19 @@ main{position:relative;max-width:560px;margin:0 auto;overflow:hidden;background:
 #scrollcue::after{content:"";display:block;width:1px;height:26px;margin:8px auto 0;background:linear-gradient(#f0c9cf,#f0c9cf00);animation:cue 2s infinite}
 @keyframes cue{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
 .on #scrollcue.show{opacity:1}
+/* ---------- verse ---------- */
+#verse{min-height:100svh;display:flex;align-items:center;justify-content:center;background:radial-gradient(80% 55% at 50% 50%,#3a0814 0%,#1a030a 55%,#0d0205 100%);padding:10svh 18px}
+.vframe{position:relative;width:min(88vw,420px);padding:74px 26px 46px;text-align:center;border-radius:210px 210px 8px 8px;
+  border:1px solid #d8b47a88;box-shadow:0 0 0 6px #0d020500,0 0 0 7px #d8b47a44,inset 0 0 60px #d8b47a14,0 30px 60px #0009;background:linear-gradient(#2a0610cc,#14030acc)}
+.vframe::before{content:"";position:absolute;inset:10px;border-radius:200px 200px 4px 4px;border:1px solid #d8b47a40;pointer-events:none}
+.gold-t{background:linear-gradient(100deg,#a8773e 0%,#f3d79a 22%,#fff4d2 34%,#d6aa62 50%,#f5dc9e 68%,#b48446 86%,#f0d090 100%);background-size:220% 100%;
+  -webkit-background-clip:text;background-clip:text;color:transparent;animation:gshift 7s linear infinite}
+@keyframes gshift{to{background-position:-220% 0}}
+.bism{font-family:RQ,AM,serif;font-size:clamp(33px,9.4vw,44px);line-height:1.9;direction:rtl;padding:0 4px;filter:drop-shadow(0 2px 10px #0008)}
+.orn{width:64%;height:14px;margin:14px auto 20px;background:radial-gradient(circle,#e9c98a 0 3px,#0000 4px) center/14px 14px no-repeat,linear-gradient(90deg,#d8b47a00,#d8b47a 30%,#0000 46%,#0000 54%,#d8b47a 70%,#d8b47a00) center/100% 1px no-repeat}
+.qv{font-family:AM,serif;direction:rtl;font-size:clamp(21px,6vw,27px);line-height:2.15;color:#f8ebde;text-shadow:0 1px 8px #000a}
+.qref{font-family:AM,serif;direction:rtl;font-size:15px;color:#d8b47a;margin-top:16px;letter-spacing:0}
+#verse .rv:nth-child(2){transition-delay:.35s}#verse .rv:nth-child(3){transition-delay:.7s}
 /* ---------- letter on satin ---------- */
 #letter{position:relative;padding:8svh 0 9svh;background:#1a0307 url(a/satin.webp) center/cover;min-height:100svh;display:flex;align-items:flex-end;justify-content:center}
 #letter::before{content:"";position:absolute;inset:0;background:linear-gradient(#0d0205,#0d020500 16%,#0d020500 85%,#0d0205)}
@@ -99,8 +121,8 @@ main{position:relative;max-width:560px;margin:0 auto;overflow:hidden;background:
 .pin{position:absolute;z-index:4;width:30px;height:30px;left:-9px;top:-11px;filter:drop-shadow(2px 4px 3px #0006)}
 .card .verse{font-family:AM,serif;direction:rtl;font-size:clamp(14px,3.9vw,17px);line-height:1.9;color:#7a1a2a}
 .card .vref{font-family:AM,serif;font-size:12px;color:#9b5a63;margin-top:2px}
-.card h2{font-weight:400;font-size:clamp(30px,8.4vw,40px);color:#8c1c30;line-height:1.05;margin:.35em 0 .3em}
-.card p.body{font-size:clamp(14.5px,3.9vw,17px);line-height:1.6;color:#4a2028}
+.card h2{font-weight:400;font-size:clamp(32px,9vw,42px);color:#8c1c30;line-height:1.05;margin:.1em 0 .45em}
+.card p.body{font-size:clamp(15.5px,4.2vw,18px);line-height:1.65;color:#4a2028}
 .card .sign{font-size:clamp(26px,7vw,33px);color:#8c1c30;margin-top:.5em;line-height:1.1}
 /* ---------- save the date ---------- */
 .sec{position:relative;padding:12svh 22px 10svh;text-align:center;background:#0d0205}
@@ -164,7 +186,7 @@ footer .d{font-family:CG,serif;letter-spacing:.4em;font-size:13px;color:#c99aa2;
 .film *,.film *::before,.film *::after{transition:none!important;animation-play-state:paused!important}
 .film .page.final .day4::before{transform:scale(var(--k,0))!important}
 .film .page.final .note{opacity:var(--n,0)!important}
-@media (min-aspect-ratio:1/1.95){#dance{height:min(80svh,calc(min(100vw,560px)*16/9))}#names{top:calc(env(safe-area-inset-top) + 3.5svh)}#names .invite{margin-top:.8em}#names .date{margin-top:.5em}}
+@media (min-aspect-ratio:1/1.95){#photo{height:min(56svh,calc(min(100vw,560px)*1.333))}#names{top:calc(env(safe-area-inset-top) + 3.5svh)}#names .invite{margin-top:.8em}#names .date{margin-top:.5em}}
 @media (prefers-reduced-motion:reduce){.cur{transition-duration:.01s}}
 </style>
 </head>
@@ -180,7 +202,7 @@ footer .d{font-family:CG,serif;letter-spacing:.4em;font-size:13px;color:#c99aa2;
 </div>
 <main>
 <section id="stage">
-  <video id="dance" muted playsinline loop preload="auto" poster="dance.jpg"><source src="dance.mp4" type="video/mp4"><source src="dance.webm" type="video/webm"></video>
+  <div id="photo"><div class="kb"><img src="a/hands.webp" alt="Our hands holding our wedding rings"><i class="glint g1"></i><i class="glint g2"></i></div></div>
   <div id="haze"></div><div id="beam"></div><canvas id="spark"></canvas>
   <div id="names">
     <p class="with">Together with their families</p>
@@ -191,12 +213,18 @@ footer .d{font-family:CG,serif;letter-spacing:.4em;font-size:13px;color:#c99aa2;
   </div>
   <div id="scrollcue">Scroll</div>
 </section>
+<section id="verse">
+  <div class="vframe">
+    <p class="bism gold-t rv" role="heading" aria-level="2" >بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</p>
+    <div class="orn rv"></div>
+    <p class="qv rv">﴿وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُم مِّنْ أَنفُسِكُمْ أَزْوَاجًا لِّتَسْكُنُوا إِلَيْهَا وَجَعَلَ بَيْنَكُم مَّوَدَّةً وَرَحْمَةً﴾</p>
+    <p class="qref rv">سورة الروم · الآية ٢١</p>
+  </div>
+</section>
 <section id="letter">
   <div class="env">
     <img class="back" src="a/env_back.webp" alt="">
     <div class="clip"><div class="cw"><div class="card">
-      <p class="verse">﴿وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُم مِّنْ أَنفُسِكُمْ أَزْوَاجًا لِّتَسْكُنُوا إِلَيْهَا وَجَعَلَ بَيْنَكُم مَّوَدَّةً وَرَحْمَةً﴾</p>
-      <p class="vref">سورة الروم · ٢١</p>
       <h2 class="script">Dear family and friends</h2>
       <p class="body">With grateful hearts, we would love for you to be with us on the night our two families become one. Join us for an evening of love, music and dancing as we begin our forever together.</p>
       <p class="sign script">Elsherif &amp; Rawan</p>
@@ -284,12 +312,12 @@ function page(y,m,final){const el=document.createElement('div');el.className='pa
 const pg=$('pages'), PG=[page(2027,0),page(2027,1),page(2027,2),page(2027,3,true)];for(let i=PG.length-1;i>=0;i--){PG[i].style.zIndex=10-i;pg.appendChild(PG[i])}
 function flipCal(at){[0,1,2].forEach(i=>setTimeout(()=>PG[i].classList.add('flip'),at+i*750));setTimeout(()=>PG[3].classList.add('show'),at+3*750)}
 /* ---------------- sequence ---------------- */
-const cover=$('cover'),aud=$('aud'),vid=$('dance'),mus=$('music'),stage=$('stage');
+const cover=$('cover'),aud=$('aud'),mus=$('music'),stage=$('stage');
 let started=false,raf;
 function namesIn(base){[...$('names').children].forEach((el,i)=>setTimeout(()=>el.classList.add('in'),base+[0,700,700,1500,2100,2500][i]))}
 function start(){if(started)return;started=true;tapT=(performance.now()-t0)/1000;cover.classList.add('tapped');
   try{aud.volume=.85;aud.play().catch(()=>{})}catch(e){}
-  vid.play().catch(()=>{});mus.classList.add('show');
+  mus.classList.add('show');
   setTimeout(()=>cover.classList.add('peek'),900);
   setTimeout(()=>{cover.classList.add('open');stage.classList.add('on')},1300);
   namesIn(2300);setTimeout(()=>$('scrollcue').classList.add('show'),5600);
@@ -298,7 +326,6 @@ if(!FILM){
   initG();initS();addEventListener('resize',()=>{if(!started)initG();initS()});
   const loop=()=>{const t=(performance.now()-t0)/1000;const more=cover.classList.contains('gone')?false:drawG(t);if(stage.getBoundingClientRect().bottom>0)drawS(t);raf=requestAnimationFrame(loop)};loop();
   cover.addEventListener('pointerdown',start);cover.addEventListener('keydown',start);
-  vid.addEventListener('canplay',()=>{if(!started){vid.play().then(()=>{vid.pause();vid.currentTime=0}).catch(()=>{})}},{once:true});
   mus.onclick=()=>{if(aud.paused){aud.play();mus.classList.remove('off')}else{aud.pause();mus.classList.add('off')}};
   const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');if(e.target.id=='cal')flipCal(700);if(e.target.id=='letter')$('letter').classList.add('in');io.unobserve(e.target)}}),{threshold:.28});
   document.querySelectorAll('.rv,#letter,.arch').forEach(el=>io.observe(el));
@@ -328,17 +355,20 @@ window.__film={TAP:2.4,
   // stage lights and names
   const on=cl(TAP+1.3,TAP+3.6,t); $('beam').style.opacity=.5*on*(1+.08*Math.sin(t*2.3)); $('haze').style.opacity=on;
   drawS(t);
+  const kb=document.querySelector('.kb'); kb.style.opacity=on; const z=(t%48)/24, zz=z<1?z:2-z, ze=.5-.5*Math.cos(Math.PI*zz); kb.style.transform=`scale(${1.02+.07*ze}) translate(${-1*ze}%,${-1.5*ze}%)`;
+  document.querySelectorAll('.glint').forEach((g,i)=>{const ph=((t+i*1.7)%3.6)/3.6;const k=ph<.62?0:ph<.74?(ph-.62)/.12:ph<.86?1-(ph-.74)/.12:0;g.style.opacity=k;g.style.transform=`scale(${.3+.7*k}) rotate(${ph*60}deg)`});
   [...$('names').children].forEach((el,i)=>{const k=ez(cl(TAP+2.3+[0,.7,.7,1.5,2.1,2.5][i],TAP+3.9+[0,.7,.7,1.5,2.1,2.5][i],t));el.style.opacity=k;el.style.transform=`translateY(${10*(1-k)}px)`;el.style.filter=`blur(${3*(1-k)}px)`});
   $('scrollcue').style.opacity=cl(TAP+5.5,TAP+6.5,t)*(1-cl(13,13.6,t));
   window.scrollTo(0,scroll);
   // letter card, calendar, venue zoom
   const L=this.marks;
+  document.querySelectorAll('#verse .rv').forEach((el,i)=>{const k=ez(cl(L.verse+i*.45,L.verse+i*.45+1.3,t));el.style.opacity=k;el.style.transform=`translateY(${22*(1-k)}px)`});
   document.querySelector('.cw').style.transform=`translateY(${86*(1-ez(cl(L.letter,L.letter+2.4,t)))}%)`;
   PG.forEach((pgx,i)=>{if(i<3){const k=ez(cl(L.cal+i*.75,L.cal+i*.75+1.1,t));pgx.style.transform=`rotateX(${100*k}deg)`;pgx.style.opacity=k>.95?0:1}});
   const fin=cl(L.cal+2.25,L.cal+3.1,t); const d4=document.querySelector('.day4');d4.style.setProperty('--k',fin); PG[3].classList.toggle('show',fin>0);PG[3].style.setProperty('--n',cl(L.cal+2.9,L.cal+3.8,t));
   document.querySelector('.arch img').style.transform=`scale(${1.08-.08*ez(cl(L.arch,L.arch+6,t))})`;
  },
- marks:{letter:16.5,cal:25,arch:31}};
+ marks:{verse:14.2,letter:22.5,cal:31,arch:37}};
 </script>
 </body>
 </html>
